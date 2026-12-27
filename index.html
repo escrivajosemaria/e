@@ -1,658 +1,86 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Escriva Josemaria: Public Health, East Africa</title>
-<link rel="shortcut icon" href="images/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>This portfolio has moved | Escriva</title>
+  <meta name="description" content="Escriva's portfolio has been updated. Visit the latest version.">
+  <style>
+    :root {
+      --emerald: #052E2B;
+      --white: #FFFFFF;
+      --amber: #F59E0B;
+      /* Replace with your old site's font family to match it. */
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
 
-:root{
-  --ink:#16181a;
-  --ink-soft:#26292b;
-  --paper:#f1efe7;
-  --paper-dim:#e7e4d8;
-  --stone:#8d897e;
-  --line:rgba(22,24,26,.14);
-  --line-on-ink:rgba(241,239,231,.16);
-  --clay:#7a3320;
-  --clay-soft:#a85a3f;
-  --serif:'Instrument Serif', Georgia, serif;
-  --sans:'Inter', -apple-system, sans-serif;
-  --ease:cubic-bezier(.22,.7,.2,1);
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{
-  font-family:var(--sans);
-  background:var(--paper);
-  color:var(--ink);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-img{display:block;max-width:100%;}
-a{color:inherit;}
-.container{width:100%;padding-left:6.5%;padding-right:6.5%;}
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.5rem;
+      background: var(--emerald);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      text-align: center;
+    }
 
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
-}
+    main { max-width: 34rem; }
 
-/* progress rule */
-#prog{position:fixed;top:0;left:0;height:1px;background:var(--ink);z-index:900;width:0;}
-body.on-dark #prog{background:var(--paper);}
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 1.5rem;
+    }
 
-/* header */
-#header{
-  position:fixed;top:0;left:0;right:0;z-index:700;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.6rem 6.5%;
-  color:var(--paper);
-  transition:color .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease);
-  border-bottom:1px solid transparent;
-}
-#header.solid{
-  background:rgba(241,239,231,.92);
-  backdrop-filter:blur(10px);
-  color:var(--ink);
-  border-bottom-color:var(--line);
-}
-.h-name{
-  font-family:var(--serif);font-size:1.2rem;font-style:italic;
-  text-decoration:none;letter-spacing:.01em;
-}
-.h-logo{
-  display:inline-flex;align-items:center;
-  line-height:0;
-}
-.h-logo img{
-  height:34px;width:auto;display:block;
-  transition:opacity .25s;
-}
-.h-logo:hover img{opacity:.72;}
-#header nav a{
-  font-family:var(--sans);font-size:.82rem;font-weight:500;
-  text-decoration:none;letter-spacing:.01em;
-  border-bottom:1px solid currentColor;padding-bottom:.15rem;
-  opacity:.9;transition:opacity .25s;
-}
-#header nav a:hover{opacity:.55;}
+    .button {
+      display: inline-block;
+      margin: 2rem 0 3rem;
+      padding: 0.9rem 1.75rem;
+      border: 2px solid var(--amber);
+      border-radius: 4px;
+      background: var(--amber);
+      color: var(--emerald);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+    }
 
-/* menu overlay */
-#menu{
-  position:fixed;inset:0;background:var(--paper);z-index:1000;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:6% 8%;
-  clip-path:inset(0 0 100% 0);
-  transition:clip-path .55s var(--ease);
-}
-#menu.on{clip-path:inset(0 0 0 0);}
-#mc{
-  position:absolute;top:1.6rem;right:6.5%;background:none;border:none;
-  font-family:var(--sans);font-size:.85rem;color:var(--ink);cursor:pointer;
-}
-#menu ul{list-style:none;}
-#menu ul li a{
-  display:block;font-family:var(--serif);font-size:clamp(2.4rem,7vw,4.2rem);
-  font-style:italic;color:var(--ink);text-decoration:none;
-  padding:.25rem 0;line-height:1.15;
-  border-bottom:1px solid var(--line);
-  transition:padding-left .3s var(--ease), color .3s;
-}
-#menu ul li:last-child a{border-bottom:none;}
-#menu ul li a:hover{padding-left:.6rem;color:var(--clay);}
-#menu .menu-foot{margin-top:2.5rem;font-size:.78rem;color:var(--stone);}
+    .button:hover { background: transparent; color: var(--amber); }
+    .button:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
 
-/* hero */
-#hero{
-  position:relative;min-height:100vh;display:flex;align-items:flex-end;
-  background:var(--ink);color:var(--paper);overflow:hidden;
-}
-.hero-bg{position:absolute;inset:0;background:url('images/goat.webp') center 25%/cover no-repeat;}
-.hero-bg::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(22,18,16,.92) 0%, rgba(22,18,16,.55) 42%, rgba(22,18,16,.28) 100%);
-}
-.hero-inner{position:relative;z-index:2;width:100%;padding:9rem 6.5% 4.5rem;}
-.hero-kicker{
-  font-family:var(--serif);font-style:italic;font-size:1.05rem;
-  color:var(--clay-soft);margin-bottom:1.6rem;
-  opacity:0;transform:translateY(14px);animation:rise .8s var(--ease) .15s forwards;
-}
-.hero-name{
-  font-family:var(--serif);font-weight:400;
-  font-size:clamp(1.6rem,4vw,3.8rem);line-height:.94;letter-spacing:-.01em;
-  opacity:0;transform:translateY(20px);animation:rise .9s var(--ease) .3s forwards;
-}
-.hero-lower{
-  margin-top:2.2rem;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;
-  border-top:1px solid var(--line-on-ink);padding-top:1.6rem;
-  opacity:0;transform:translateY(16px);animation:rise .8s var(--ease) .6s forwards;
-}
-.hero-role{font-family:var(--sans);font-size:1rem;font-weight:400;color:rgba(241,239,231,.8);}
-.hero-links{display:flex;gap:2rem;}
-.hero-links a{
-  font-family:var(--sans);font-size:.82rem;font-weight:500;color:var(--paper);
-  text-decoration:none;border-bottom:1px solid var(--line-on-ink);padding-bottom:.2rem;
-  transition:border-color .3s,color .3s;
-}
-.hero-links a:hover{border-color:var(--clay-soft);color:var(--clay-soft);}
-@keyframes rise{to{opacity:1;transform:translateY(0);}}
+    .notice {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.95rem;
+    }
 
-/* leafspire */
-.leafspire{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;color:var(--paper);}
-.leafspire-media{position:absolute;inset:0;overflow:hidden;}
-.leafspire-bg{position:absolute;inset:0;background:url('images/childrenof.webp') center/cover no-repeat;filter:saturate(.75) brightness(.55);}
-.leafspire-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(.55);}
-@media (prefers-reduced-motion: reduce){.leafspire-video{display:none;}}
-.leafspire-media::after{content:'';position:absolute;inset:0;background:linear-gradient(to right, rgba(15,14,12,.94) 30%, rgba(15,14,12,.55) 75%, rgba(15,14,12,.15) 100%);}
-.leafspire-inner{position:relative;z-index:2;padding:6rem 6.5%;max-width:640px;}
-.ls-eyebrow{font-family:var(--sans);font-size:.78rem;color:rgba(241,239,231,.6);margin-bottom:1.4rem;}
-.ls-heading{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.98;margin-bottom:1.4rem;}
-.ls-heading i{font-style:italic;color:var(--clay-soft);}
-.ls-body{font-family:var(--sans);font-size:1rem;line-height:1.75;color:rgba(241,239,231,.8);max-width:52ch;margin-bottom:1.8rem;}
-.ls-tags{font-family:var(--sans);font-size:.78rem;color:rgba(241,239,231,.55);margin-bottom:2.4rem;}
-.ls-tags span:not(:last-child)::after{content:' · ';}
-.ls-btn{
-  display:inline-block;font-family:var(--sans);font-size:.85rem;font-weight:500;
-  color:var(--paper);text-decoration:none;border-bottom:1px solid var(--clay-soft);padding-bottom:.25rem;
-  transition:color .3s,border-color .3s;
-}
-.ls-btn:hover{color:var(--clay-soft);}
+    .closing { margin-top: 2.5rem; }
 
-/* statement / approach */
-.statement{
-  padding:7rem 6.5% 6rem;
-  display:grid;grid-template-columns:.9fr 1.6fr;gap:3rem;
-  border-bottom:1px solid var(--line);
-}
-.statement-label{
-  font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--stone);
-  align-self:start;padding-top:.4rem;
-}
-.statement-text{
-  font-family:var(--serif);font-weight:400;font-style:italic;
-  font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.35;
-  border-left:1px solid var(--ink);padding-left:2rem;
-}
-.statement-text b{font-style:normal;font-weight:400;color:var(--clay);}
-.statement-figures{
-  margin-top:2.6rem;padding-left:2rem;display:flex;gap:3rem;flex-wrap:wrap;
-}
-.fig-num{font-family:var(--serif);font-size:2rem;color:var(--ink);}
-.fig-lbl{font-family:var(--sans);font-size:.75rem;color:var(--stone);margin-top:.1rem;}
-
-/* work index */
-.work{padding:6.5rem 0 2rem;}
-.work-head{padding:0 6.5%;margin-bottom:3.5rem;}
-.work-head .eyebrow{font-family:var(--sans);font-size:.78rem;color:var(--stone);margin-bottom:.6rem;}
-.work-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.5vw,4.2rem);letter-spacing:-.01em;}
-.work-head h2 i{font-style:italic;color:var(--clay);}
-
-.work-scroll{position:relative;}
-.work-sticky{display:block;}
-.work-track{display:flex;flex-direction:column;gap:1.4rem;padding:0 6.5%;}
-
-.work-card{
-  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
-  width:100%;height:420px;padding:1.8rem;text-decoration:none;color:var(--paper);
-  background-size:cover;background-position:center;overflow:hidden;
-}
-.work-card::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(to top, rgba(16,14,12,.85) 0%, rgba(16,14,12,.25) 58%, rgba(16,14,12,0) 85%);
-}
-.wc-num,.wc-tag,.wc-title,.wc-desc,.wc-arrow{position:relative;z-index:2;}
-.wc-num{font-family:var(--serif);font-size:.95rem;color:rgba(241,239,231,.65);margin-bottom:.6rem;}
-.wc-tag{display:block;font-family:var(--sans);font-size:.72rem;color:var(--clay-soft);margin-bottom:.4rem;}
-.wc-title{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;margin-bottom:.6rem;}
-.wc-desc{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:rgba(241,239,231,.82);max-width:38ch;margin-bottom:1rem;}
-.wc-arrow{font-family:var(--sans);font-size:.82rem;color:rgba(241,239,231,.9);transition:transform .3s;}
-.work-card:hover .wc-arrow,.work-card:focus-visible .wc-arrow{transform:translateX(4px);}
-.work-card:focus-visible{outline:2px solid var(--clay-soft);outline-offset:-2px;}
-
-@media (min-width:769px){
-  .work-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;}
-  .work-track{flex-direction:row;padding-left:6.5%;padding-right:6.5%;will-change:transform;}
-  .work-card{flex:0 0 auto;width:min(480px,58vw);height:min(560px,68vh);padding:2.2rem;}
-}
-@media (prefers-reduced-motion: reduce){
-  .work-sticky{position:static !important;height:auto !important;overflow:visible !important;}
-  .work-track{transform:none !important;flex-direction:column !important;}
-}
-
-/* youtube */
-.yt{padding:7rem 6.5%;border-bottom:1px solid var(--line);}
-.yt-inner{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:center;}
-.yt-eyebrow{font-family:var(--sans);font-size:.78rem;color:var(--stone);margin-bottom:1rem;}
-.yt-left h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);margin-bottom:1.1rem;line-height:1.05;}
-.yt-left h2 i{font-style:italic;color:var(--clay);}
-.yt-left p{font-family:var(--sans);font-size:.95rem;color:var(--stone);line-height:1.7;margin-bottom:1.6rem;max-width:38ch;}
-.yt-link{font-family:var(--sans);font-size:.85rem;font-weight:500;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:.2rem;transition:color .3s,border-color .3s;}
-.yt-link:hover{color:var(--clay);border-color:var(--clay);}
-.yt-embed{position:relative;width:100%;padding-bottom:56.25%;overflow:hidden;background:var(--ink);}
-.yt-embed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.72);transition:transform .6s var(--ease), filter .6s var(--ease);}
-.yt-embed a:hover img{transform:scale(1.035);filter:saturate(1) brightness(.85);}
-.yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:50px;display:flex;align-items:center;justify-content:center;transition:transform .3s;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));}
-.yt-embed a:hover .yt-play{transform:translate(-50%,-50%) scale(1.08);}
-.yt-play svg{display:block;}
-
-/* closing: about teaser + footer links
-   Desktop: three columns → [image] [about text + read full story] [elsewhere] */
-.closing{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);}
-.closing-left{
-  padding:6.5rem 4rem 6.5rem 6.5%;border-right:1px solid var(--line);
-  display:grid;grid-template-columns:clamp(180px,20vw,280px) minmax(0,1fr);
-  gap:2.5rem 3rem;align-items:center;
-}
-.closing-text{min-width:0;}
-.c-eyebrow{font-family:var(--sans);font-size:.78rem;color:var(--stone);margin-bottom:1rem;}
-.closing-left figure{margin:0;}
-.closing-left img{width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;}
-.closing-left h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:1rem;}
-.closing-intro{font-family:var(--sans);font-size:.95rem;color:var(--ink-soft);line-height:1.75;max-width:48ch;margin-bottom:1.8rem;}
-.closing-link{
-  display:inline-block;font-family:var(--sans);font-size:.88rem;font-weight:500;
-  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:.25rem;
-  transition:color .3s,border-color .3s;
-}
-.closing-link:hover{color:var(--clay);border-color:var(--clay);}
-.closing-right{padding:6.5rem 6.5% 6.5rem 4rem;display:flex;flex-direction:column;justify-content:center;}
-.closing-right h3{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink);margin-bottom:1.8rem;}
-.socials{list-style:none;}
-.socials li{border-top:1px solid var(--line);}
-.socials li:last-child{border-bottom:1px solid var(--line);}
-.socials a{
-  display:flex;align-items:center;gap:.9rem;padding:.85rem 0;text-decoration:none;color:var(--ink);
-  font-family:var(--sans);font-size:.92rem;transition:padding-left .3s var(--ease),color .3s;
-}
-.socials a:hover{padding-left:.5rem;color:var(--clay);}
-.socials a i{width:1.1rem;text-align:center;color:var(--stone);font-size:.85rem;}
-.socials a:hover i{color:var(--clay);}
-
-footer{background:var(--ink);color:rgba(241,239,231,.45);padding:1.4rem 6.5%;display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:.72rem;}
-
-/* responsive */
-@media(max-width:1100px){
-  /* tablet/mobile: image → about text → elsewhere */
-  .closing{grid-template-columns:1fr;}
-  .closing-left{grid-template-columns:1fr;gap:2.2rem;align-items:start;border-right:none;border-bottom:1px solid var(--line);padding:5rem 6.5%;}
-  .closing-right{padding:4rem 6.5%;}
-}
-@media(max-width:960px){
-  .statement{grid-template-columns:1fr;}
-  .statement-label{padding-top:0;}
-  .yt-inner{grid-template-columns:1fr;gap:2rem;}
-}
-@media(max-width:640px){
-  .hero-inner{padding:7.5rem 6.5% 3.5rem;}
-  .hero-lower{flex-direction:column;align-items:flex-start;gap:1.2rem;}
-  .leafspire-inner{padding:4.5rem 6.5%;}
-  .yt{padding:5rem 6.5%;}
-  .h-logo img{height:26px;}
-  .work-card{height:360px;}
-}
-</style>
+    @media (prefers-reduced-motion: reduce) {
+      .button { transition: none; }
+    }
+  </style>
 </head>
 <body>
+  <main>
+    <h1>This portfolio has moved.</h1>
 
-<div id="prog"></div>
+    <p>I’ve recently updated my professional portfolio. You’re currently viewing an older version.</p>
+    <p>The latest version is available here:</p>
 
-<nav id="menu" aria-hidden="true">
-  <button id="mc" aria-label="Close menu">Close</button>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="https://gravatar.com/josemariaescriva82">Health Articles</a></li>
-    <li><a href="contact.html">Contact</a></li>
-  </ul>
-  <div class="menu-foot">Nairobi, Kenya, open to collaboration &amp; consulting</div>
-</nav>
+    <a class="button" href="https://escrivajosemaria.github.io/">Visit the Updated Portfolio</a>
 
-<header id="header">
-  <a class="h-logo" href="index.html" aria-label="Escriva Josemaria, homepage">
-    <img src="images/B.webp" alt="Escriva Josemaria">
-  </a>
-  <nav><a href="#" id="mt">Menu</a></nav>
-</header>
+    <p class="notice">This version of the portfolio will be taken offline on <time datetime="2027-01-29">29&nbsp;January 2027</time>. Please update your saved link accordingly.</p>
 
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-inner">
-    <div class="hero-kicker">Public health</div>
-    <h1 class="hero-name">Escriva<br>Josemaria</h1>
-    <div class="hero-lower">
-    
-      <div class="hero-links">
-        <a href="#work" class="scroll-to">The Work</a>
-        <a href="about.html">About</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="statement rv">
-  <div class="statement-label">Approach</div>
-  <div>
-    <p class="statement-text">Building pathways for communities to thrive through <b>health</b>, <b>evidence</b>, and <b>education</b>, one program, one study, one intervention at a time.</p>
-    <div class="statement-figures">
-      <div><div class="fig-num">12</div><div class="fig-lbl">Areas of practice</div></div>
-      <div><div class="fig-num">3</div><div class="fig-lbl">Publications</div></div>
-      <div><div class="fig-num">10,000+</div><div class="fig-lbl">Population reached</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="work" id="work">
-  <div class="work-head rv">
-    <div class="eyebrow">Portfolio, in twelve parts</div>
-    <h2>The <i>Work</i></h2>
-  </div>
-
-  <div class="work-scroll" id="workScroll">
-    <div class="work-sticky" id="workSticky">
-      <div class="work-track" id="workTrack">
-
-        <a class="work-card" href="health-systems.html" style="background-image:url('images/H.webp')">
-          <span class="wc-num">01</span>
-          <span class="wc-tag">Core practice</span>
-          <span class="wc-title">Health Systems &amp; Programs</span>
-          <span class="wc-desc">Supporting community health programs, hospital systems, and service delivery efficiency to strengthen health outcomes.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="vaccination.html" style="background-image:url('images/vacc12.webp')">
-          <span class="wc-num">02</span>
-          <span class="wc-tag">Prevention</span>
-          <span class="wc-title">Vaccination &amp; Disease Prevention</span>
-          <span class="wc-desc">Immunization campaigns, coverage surveys, and disease prevention strategies.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="community-outreach.html" style="background-image:url('images/J.webp')">
-          <span class="wc-num">03</span>
-          <span class="wc-tag">Community</span>
-          <span class="wc-title">Community Outreach &amp; Youth Health</span>
-          <span class="wc-desc">Mental health, hygiene education, youth mentorship, and child protection.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="data-reporting.html" style="background-image:url('images/I.webp')">
-          <span class="wc-num">04</span>
-          <span class="wc-tag">Analytics</span>
-          <span class="wc-title">Data, Monitoring &amp; Reporting</span>
-          <span class="wc-desc">DHIS2, KoboToolbox, and dashboards to track programs, analyze trends, and inform decisions.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="communications.html" style="background-image:url('images/K.webp')">
-          <span class="wc-num">05</span>
-          <span class="wc-tag">Advocacy</span>
-          <span class="wc-title">Communications &amp; Advocacy</span>
-          <span class="wc-desc">Campaigns, IEC materials, and social media strategies to increase visibility and impact.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="research.html" style="background-image:url('images/L.webp')">
-          <span class="wc-num">06</span>
-          <span class="wc-tag">Evidence</span>
-          <span class="wc-title">Research &amp; Publications</span>
-          <span class="wc-desc">Youth mental health studies, SDG analyses, and actionable research reports.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="policy-governance.html" style="background-image:url('images/polisi.webp')">
-          <span class="wc-num">07</span>
-          <span class="wc-tag">Governance</span>
-          <span class="wc-title">Policy &amp; Health Governance</span>
-          <span class="wc-desc">Policy development, governance frameworks, and stakeholder engagement.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="training.html" style="background-image:url('images/M.webp')">
-          <span class="wc-num">08</span>
-          <span class="wc-tag">Capacity</span>
-          <span class="wc-title">Training &amp; Capacity Building</span>
-          <span class="wc-desc">Workshops, staff mentoring, and leadership capacity within communities.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="emergency-response.html" style="background-image:url('images/emergt.webp')">
-          <span class="wc-num">09</span>
-          <span class="wc-tag">Response</span>
-          <span class="wc-title">Emergency Response &amp; Preparedness</span>
-          <span class="wc-desc">Outbreak response, disaster readiness, and rapid health interventions.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="partnerships.html" style="background-image:url('images/N.webp')">
-          <span class="wc-num">10</span>
-          <span class="wc-tag">Collaboration</span>
-          <span class="wc-title">Partnerships &amp; Stakeholder Engagement</span>
-          <span class="wc-desc">Strategic partnerships, stakeholder engagement, and collaborative networks to advance health goals.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="digital-health.html" style="background-image:url('images/O.webp')">
-          <span class="wc-num">11</span>
-          <span class="wc-tag">Innovation</span>
-          <span class="wc-title">Digital Health &amp; Innovation</span>
-          <span class="wc-desc">Mobile health tools and digital solutions for healthcare delivery.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-        <a class="work-card" href="impact-evaluation.html" style="background-image:url('images/P.webp')">
-          <span class="wc-num">12</span>
-          <span class="wc-tag">Impact</span>
-          <span class="wc-title">Evaluation &amp; Impact Assessment</span>
-          <span class="wc-desc">Program effectiveness, surveys, and reports that guide improvements.</span>
-          <span class="wc-arrow">View →</span>
-        </a>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="yt">
-  <div class="yt-inner rv">
-    <div class="yt-left">
-      <div class="yt-eyebrow">Latest on YouTube</div>
-      <h2>Watch the <i>Collective</i></h2>
-      <p>Career growth, public health insights, community conversations, and humanitarian issues, delivered through accessible, evidence-grounded video content.</p>
-      <a class="yt-link" href="https://www.youtube.com/@escriva_ke" target="_blank" rel="noopener">Visit the channel →</a>
-    </div>
-    <div class="yt-right">
-      <div class="yt-embed">
-        <a href="https://www.youtube.com/@escriva_ke" target="_blank" rel="noopener">
-          <img src="images/Q.webp" alt="Latest YouTube video">
-          <span class="yt-play">
-            <svg width="72" height="50" viewBox="0 0 72 50" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Play on YouTube">
-              <rect x="0" y="0" width="72" height="50" rx="14" ry="14" fill="#FF0000"/>
-              <polygon points="29,15 29,35 47,25" fill="#FFFFFF"/>
-            </svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="leafspire">
-  <div class="leafspire-media">
-    <div class="leafspire-bg"></div>
-    <video class="leafspire-video" autoplay muted loop playsinline preload="none" poster="images/d.gif" aria-hidden="true">
-      <source data-src="images/C.webm" type="video/webm">
-      <source data-src="images/C.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="leafspire-inner rv">
-    <div class="ls-eyebrow">Founder's initiative</div>
-    <h2 class="ls-heading">Leaf<i>Spire</i></h2>
-    <p class="ls-body">A youth-centered social impact initiative focused on mentorship, mental wellbeing, leadership development, and community-driven action. LeafSpire brings together young people to grow personally, develop professionally, and contribute meaningfully to their communities through structured engagement and real-world activities.</p>
-    <p class="ls-tags"><span>Youth Mentorship</span><span>Mental Wellbeing</span><span>Leadership Development</span><span>Community Action</span></p>
-    <a href="https://leafspire.github.io/leafoundation/" class="ls-btn">Explore LeafSpire →</a>
-  </div>
-</section>
-
-<div class="closing">
-  <div class="closing-left">
-    <figure class="rv">
-      <img src="images/a.webp" alt="Portrait of Escriva Josemaria">
-    </figure>
-    <div class="closing-text">
-      <div class="c-eyebrow rv">About</div>
-      <h2 class="rv">Escriva Josemaria</h2>
-      <p class="closing-intro rv">Based in Nairobi, Escriva works in public health across East Africa, building programs, evidence, and partnerships that help communities thrive, from immunization and research to digital health and youth-focused initiatives like LeafSpire.</p>
-      <a href="about.html" class="closing-link rv">Read the full story →</a>
-    </div>
-  </div>
-  <div class="closing-right rv">
-    <h3>Elsewhere</h3>
-    <ul class="socials">
-      <li><a href="https://x.com/escriva_ke" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i>X / Twitter</a></li>
-      <li><a href="https://web.facebook.com/escriva101/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i>Facebook</a></li>
-      <li><a href="https://www.instagram.com/escriva_ke/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
-      <li><a href="https://www.linkedin.com/in/josemariaescriva/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a></li>
-      <li><a href="https://github.com/escrivajosemaria" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>GitHub</a></li>
-      <li><a href="https://leafspire.github.io/leafoundation/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i>LeafSpire</a></li>
-      <li><a href="https://www.youtube.com/@escriva_ke" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i>YouTube</a></li>
-      <li><a href="https://gravatar.com/josemariaescriva82" target="_blank" rel="noopener"><i class="fa-brands fa-wordpress"></i>Health Articles</a></li>
-    </ul>
-  </div>
-</div>
-
-<footer>
-  <p>© Escriva Josemaria, 2024</p>
-  <p>Nairobi, Kenya</p>
-</footer>
-
-<script>
-(function(){
-  // scroll progress
-  var pb=document.getElementById('prog');
-  var hdr=document.getElementById('header');
-  var heroH=document.getElementById('hero').offsetHeight;
-  function onScroll(){
-    var s=document.documentElement;
-    pb.style.width=(window.scrollY/(s.scrollHeight-window.innerHeight)*100)+'%';
-    hdr.classList.toggle('solid', window.scrollY>heroH-90);
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  onScroll();
-
-  // menu
-  var menuEl=document.getElementById('menu');
-  document.getElementById('mt').addEventListener('click',function(e){
-    e.preventDefault();
-    menuEl.classList.add('on');
-    menuEl.setAttribute('aria-hidden','false');
-  });
-  document.getElementById('mc').addEventListener('click',function(){
-    menuEl.classList.remove('on');
-    menuEl.setAttribute('aria-hidden','true');
-  });
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // smooth scroll
-  document.querySelectorAll('.scroll-to').forEach(function(a){
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      var t=document.querySelector(a.getAttribute('href'));
-      if(t) t.scrollIntoView({behavior: reduceMotion?'auto':'smooth', block:'start'});
-    });
-  });
-
-  // reveal on scroll
-  var obs=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='translateY(0)'; obs.unobserve(e.target); }
-    });
-  },{threshold:.08});
-  document.querySelectorAll('.rv').forEach(function(el){
-    el.style.opacity=0;
-    el.style.transform='translateY(20px)';
-    el.style.transition='opacity .8s cubic-bezier(.22,.7,.2,1), transform .8s cubic-bezier(.22,.7,.2,1)';
-    obs.observe(el);
-  });
-
-  // lazy-load LeafSpire background video only once the section is close to view
-  var lsVideo=document.querySelector('.leafspire-video');
-  if(lsVideo && !reduceMotion){
-    var lsObs=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          lsVideo.querySelectorAll('source').forEach(function(src){
-            if(src.dataset.src){ src.src=src.dataset.src; src.removeAttribute('data-src'); }
-          });
-          lsVideo.load();
-          lsVideo.play().catch(function(){});
-          lsObs.disconnect();
-        }
-      });
-    },{rootMargin:'200px 0px'});
-    lsObs.observe(lsVideo.closest('.leafspire'));
-  }
-
-  // horizontal scroll-driven Work section
-  function initWorkScroll(){
-    var wrap=document.getElementById('workScroll');
-    var sticky=document.getElementById('workSticky');
-    var track=document.getElementById('workTrack');
-    if(!wrap || !sticky || !track) return;
-
-    var isDesktop=window.matchMedia('(min-width:769px)').matches;
-    if(reduceMotion || !isDesktop){
-      wrap.style.height='auto';
-      track.style.transform='none';
-      return;
-    }
-
-    var travel=0, ticking=false;
-
-    function layout(){
-      var viewportW=window.innerWidth;
-      travel=Math.max(track.scrollWidth - viewportW, 0);
-      wrap.style.height=(window.innerHeight + travel)+'px';
-      update();
-    }
-
-    function update(){
-      ticking=false;
-      var rect=wrap.getBoundingClientRect();
-      var start=-rect.top;
-      var progress=Math.min(Math.max(start/(travel||1),0),1);
-      track.style.transform='translateX('+(-progress*travel)+'px)';
-    }
-
-    function onScroll(){
-      if(!ticking){ ticking=true; requestAnimationFrame(update); }
-    }
-
-    var resizeTimer;
-    function onResize(){
-      clearTimeout(resizeTimer);
-      resizeTimer=setTimeout(function(){
-        var nowDesktop=window.matchMedia('(min-width:769px)').matches;
-        if(!nowDesktop){
-          window.removeEventListener('scroll',onScroll);
-          wrap.style.height='auto';
-          track.style.transform='none';
-        } else {
-          layout();
-        }
-      },150);
-    }
-
-    layout();
-    window.addEventListener('scroll',onScroll,{passive:true});
-    window.addEventListener('resize',onResize);
-  }
-  initWorkScroll();
-})();
-</script>
+    <p class="closing">Thank you for your interest in my work.<br>Escriva</p>
+  </main>
 </body>
 </html>
